@@ -108,7 +108,12 @@ export function buildCampaignPayload(form) {
   };
 }
 
-async function getAuthenticatedAdsCheckoutSession() {
+async function getAuthenticatedAdsCheckoutSession({ accessToken = "" } = {}) {
+  const providedToken = String(accessToken || "").trim();
+  if (providedToken) {
+    return { access_token: providedToken };
+  }
+
   const session = await getFreshBillingSession();
 
   if (!session?.access_token) {
@@ -227,8 +232,8 @@ export function clearPendingAdvertisingCheckout() {
   window.localStorage.removeItem(TALY_CAMPAIGN_CHECKOUT_KEY);
 }
 
-export async function startAdvertisingCampaignCheckout(form, { checkoutWindow = null } = {}) {
-  const session = await getAuthenticatedAdsCheckoutSession();
+export async function startAdvertisingCampaignCheckout(form, { checkoutWindow = null, accessToken = "" } = {}) {
+  const session = await getAuthenticatedAdsCheckoutSession({ accessToken });
   const payload = buildCampaignPayload(form);
   const supabaseCampaignId = String(form?.persistentCampaignId || "").trim();
   const checkout = await requestCampaignBillingJson("/api/stripe/checkout-campaign", {

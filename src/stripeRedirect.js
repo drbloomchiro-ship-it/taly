@@ -69,6 +69,10 @@ export function openPendingStripeCheckoutWindow(label = "secure checkout") {
     return null;
   }
 
+  if (window.__talyAllowIntermediateStripeWindow !== true) {
+    return null;
+  }
+
   let pendingWindow = null;
   try {
     pendingWindow = window.open("", "_blank");

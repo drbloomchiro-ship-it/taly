@@ -1204,33 +1204,71 @@ async function auditPaymentFlows(browser, device) {
   });
 
   await runStripeFlow("creator-connect", "/creator-dashboard", async () => {
-    const startButton = page.getByRole("button", { name: /review|sign now|open stripe|connect payouts|connect with stripe/i }).first();
-    await startButton.waitFor({ timeout: 10000 });
-    await startButton.click({ timeout: 4000 });
-    await page.getByRole("button", { name: /view full agreement/i }).click({ timeout: 4000 }).catch(() => {});
-    await page.getByRole("button", { name: /^continue$/i }).click({ timeout: 4000 }).catch(() => {});
-    await page.locator('input[placeholder="Enter your full legal name"]').first().fill("TALY Audit");
-    await page.locator(".creator-esign-checkbox-row input").check({ force: true }).catch(async () => {
-      await page.getByText(/I agree to the TALY Creator Agreement/i).click({ timeout: 2000 }).catch(() => {});
-    });
-    await page.getByRole("button", { name: /agree & start earning/i }).click({ timeout: 4000 }).catch(() => {});
-    await page.waitForTimeout(900);
-    await page.getByRole("button", { name: /^continue$/i }).click({ timeout: 4000 }).catch(() => {});
-    await page.locator('input[placeholder="Enter your full legal name"]').last().fill("TALY Audit").catch(() => {});
     await page.waitForFunction(
       () =>
-        Array.from(document.querySelectorAll(".creator-onboarding-step-shell .creator-dashboard-actions .policy-light-button")).some(
-          (button) => /open stripe/i.test(button.textContent || "") && !button.disabled,
+        Array.from(document.querySelectorAll("button")).some((button) =>
+          /review|sign now|open stripe|connect payouts|connect with stripe/i.test(button.textContent || ""),
         ),
       null,
-      { timeout: 8000 },
-    ).catch(() => {});
-    const stripeButton = page
-      .locator(".creator-onboarding-step-shell .creator-dashboard-actions .policy-light-button")
-      .filter({ hasText: /open stripe/i })
-      .first();
-    await stripeButton.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {});
-    await stripeButton.click({ timeout: 4000 });
+      { timeout: 10000 },
+    );
+
+    const openStripeSummary = await firstVisible(page, ".creator-onboarding-summary-button:has-text(\"Open Stripe\")");
+    if (openStripeSummary) {
+      await openStripeSummary.click({ timeout: 4000 });
+    } else {
+      await clickFirstVisible(
+        page,
+        [
+          ".creator-onboarding-summary-button:has-text(\"Review\")",
+          ".creator-onboarding-summary-button:has-text(\"Sign now\")",
+          "button:has-text(\"Open creator setup\")",
+          "button:has-text(\"Connect payouts\")",
+        ],
+        "creator setup entry",
+      );
+      await clickFirstVisible(page, ["button:has-text(\"View Full Agreement\")"], "view creator agreement");
+      await clickFirstVisible(page, ["button.creator-agreement-continue-button", "button:has-text(\"Continue\")"], "creator agreement continue");
+      await page.locator('input[placeholder="Enter your full legal name"]').first().fill("TALY Audit");
+      await page.locator(".creator-esign-checkbox-row input").check({ force: true }).catch(async () => {
+        await page.getByText(/I agree to the TALY Creator Agreement/i).click({ timeout: 2000 }).catch(() => {});
+      });
+      await clickFirstVisible(page, ["button:has-text(\"Agree & Start Earning\")"], "creator agreement submit");
+    }
+
+    await page.waitForFunction(
+      () =>
+        Array.from(document.querySelectorAll("button")).some((button) =>
+          /open stripe verification|continue to payout setup|connect payouts|connect with stripe/i.test(button.textContent || "") &&
+            !button.disabled,
+        ),
+      null,
+      { timeout: 10000 },
+    );
+
+    const legalNameField = await firstVisible(page, 'input[placeholder="Enter your full legal name"]');
+    if (legalNameField) {
+      await legalNameField.fill("TALY Audit").catch(() => {});
+    }
+
+    const openedVerification = await clickFirstVisible(
+      page,
+      [
+        "button:has-text(\"Open Stripe verification\")",
+        "button:has-text(\"Connect payouts\")",
+        "button:has-text(\"Connect with Stripe\")",
+      ],
+      "creator Stripe handoff",
+    );
+
+    if (!openedVerification.ok) {
+      await clickFirstVisible(page, ["button:has-text(\"Continue to payout setup\")"], "creator payout setup continue");
+      await clickFirstVisible(
+        page,
+        ["button:has-text(\"Connect payouts\")", "button:has-text(\"Connect with Stripe\")"],
+        "creator Stripe payout handoff",
+      );
+    }
   });
 
   await context.close();

@@ -12,10 +12,16 @@ export async function getFreshBillingSession() {
 }
 
 export async function resolveBillingAuthSession({ accessToken = "", userId = "", userEmail = "" } = {}) {
-  const freshSession = await getFreshBillingSession();
-  const token = String(freshSession?.access_token || accessToken || "").trim();
-  const resolvedUserId = String(freshSession?.user?.id || userId || "").trim();
-  const resolvedEmail = String(freshSession?.user?.email || userEmail || "").trim().toLowerCase();
+  const providedToken = String(accessToken || "").trim();
+  const providedUserId = String(userId || "").trim();
+  const providedEmail = String(userEmail || "").trim().toLowerCase();
+  const freshSession =
+    providedToken && providedUserId
+      ? null
+      : await getFreshBillingSession();
+  const token = String(providedToken || freshSession?.access_token || "").trim();
+  const resolvedUserId = String(providedUserId || freshSession?.user?.id || "").trim();
+  const resolvedEmail = String(providedEmail || freshSession?.user?.email || "").trim().toLowerCase();
 
   return {
     session: freshSession,

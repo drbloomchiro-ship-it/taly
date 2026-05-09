@@ -38231,22 +38231,18 @@ export default function App() {
     let advertisingRedirectStarted = false;
 
     try {
-      const savedCampaign = await saveAdvertisingCampaignToSupabase({
-        status: "pending_payment",
-        paid: false,
-      });
-
       setAdvertisingIsPaid(false);
       setAdvertisingLaunchStatus("Opening secure Stripe checkout...");
       setHeaderStatus("Starting secure checkout.");
       persistAdvertisingCampaignDraft(advertisingBuilderStep, {
-        persistentCampaignId: savedCampaign?.id || resolveAdvertisingPersistentCampaignId(),
+        persistentCampaignId: resolveAdvertisingPersistentCampaignId(),
       });
       await startAdvertisingCampaignCheckout({
         ...advertisingCampaignForm,
-        persistentCampaignId: savedCampaign?.id || resolveAdvertisingPersistentCampaignId(),
+        persistentCampaignId: resolveAdvertisingPersistentCampaignId(),
       }, {
         checkoutWindow,
+        accessToken: authSession?.access_token || "",
       });
       advertisingRedirectStarted = true;
     } catch (error) {

@@ -65,6 +65,24 @@ function talyStudioRenderApiPlugin() {
           res.end(JSON.stringify({ error: error?.message || 'Unable to load public battles right now.' }))
         }
       })
+
+      server.middlewares.use('/api/economy/public-profiles', async (req, res) => {
+        try {
+          const requestUrl = new URL(req.url || '/', 'http://localhost')
+          requestUrl.searchParams.set('action', 'public_profiles')
+          req.url = `${requestUrl.pathname}${requestUrl.search}`
+          req.query = {}
+          const { default: handler } = await import('./api/economy-router.js')
+          await handler(req, res)
+        } catch (error) {
+          if (!res.headersSent) {
+            res.statusCode = 500
+            res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          }
+          res.end(JSON.stringify({ error: error?.message || 'Unable to load public profiles right now.' }))
+        }
+      })
+
       server.middlewares.use('/api/studio/render-mp4', async (req, res) => {
         try {
           req.query = {}

@@ -51,6 +51,13 @@ function buildSupabaseStubSource(session) {
     (() => {
       const session = ${JSON.stringify(session)};
       const ok = { data: null, error: null };
+      window.localStorage.setItem("taly-auth-v1", "signed-in");
+      window.localStorage.setItem("taly-preview-account-v1", JSON.stringify({
+        displayName: "Stripe Audit",
+        handle: "@stripeaudit",
+        email: session.user.email,
+        avatar: "/brand/taly-icon-192.png"
+      }));
       const makeChain = () => {
         const chain = new Proxy(function () {}, {
           get(_target, prop) {
@@ -156,6 +163,34 @@ async function installRoutes(page, deviceName, flow) {
   });
 }
 
+async function firstVisible(page, selector) {
+  const locators = page.locator(selector);
+  const count = await locators.count();
+  for (let index = 0; index < count; index += 1) {
+    const locator = locators.nth(index);
+    if (await locator.isVisible().catch(() => false)) {
+      await locator.scrollIntoViewIfNeeded({ timeout: 1500 }).catch(() => {});
+      return locator;
+    }
+  }
+
+  return null;
+}
+
+async function clickFirstVisible(page, selectors, label) {
+  for (const selector of selectors) {
+    const locator = await firstVisible(page, selector);
+    if (!locator) {
+      continue;
+    }
+
+    await locator.click({ timeout: 5000 });
+    return { ok: true, selector };
+  }
+
+  throw new Error(`Unable to find a visible ${label} button.`);
+}
+
 async function runFlow(browser, device, flow) {
   const context = await browser.newContext(device);
   const page = await context.newPage();
@@ -184,9 +219,6 @@ async function runFlow(browser, device, flow) {
     await page.goto(`${baseUrl}/coins`, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => window.localStorage.getItem("taly-auth-v1") === "signed-in", null, { timeout: 10000 });
-    const button = page.getByRole("button", { name: /buy 100 coins/i }).first();
-    await button.waitFor({ timeout: 10000 });
-    await button.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       (selectorText) =>
         Array.from(document.querySelectorAll("button")).some(
@@ -195,14 +227,11 @@ async function runFlow(browser, device, flow) {
       "buy 100 coins",
       { timeout: 10000 },
     );
-    await button.click({ timeout: 10000 });
+    await clickFirstVisible(page, ['button:has-text("Buy 100 Coins")'], "coins checkout");
   } else {
     await page.goto(`${baseUrl}/plans`, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => window.localStorage.getItem("taly-auth-v1") === "signed-in", null, { timeout: 10000 });
-    const button = page.getByRole("button", { name: /unlock elite|upgrade to elite/i }).first();
-    await button.waitFor({ timeout: 10000 });
-    await button.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       (selectorText) =>
         Array.from(document.querySelectorAll("button")).some(
@@ -211,7 +240,7 @@ async function runFlow(browser, device, flow) {
       "unlock elite|upgrade to elite",
       { timeout: 10000 },
     );
-    await button.click({ timeout: 10000 });
+    await clickFirstVisible(page, ['button:has-text("Unlock Elite")', 'button:has-text("Upgrade to Elite")'], "plan checkout");
   }
 
   await page.waitForURL((url) => url.hostname === "checkout.stripe.com", { timeout: 7000 }).catch(() => {});

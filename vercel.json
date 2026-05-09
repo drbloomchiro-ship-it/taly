@@ -98,10 +98,6 @@
       "destination": "/api/legal-router?action=acceptances"
     },
     {
-      "source": "/api/stripe/(.*)",
-      "destination": "/api/api-router?namespace=stripe&route=$1"
-    },
-    {
       "source": "/api/dmca",
       "destination": "/api/forms?form=dmca"
     },

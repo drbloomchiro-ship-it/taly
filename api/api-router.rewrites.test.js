@@ -23,7 +23,6 @@ test("Vercel namespace rewrites are registered in api-router", async () => {
   assert.deepEqual(
     namespaceRewrites.map((rewrite) => rewrite.source),
     [
-      "/api/stripe/(.*)",
       "/api/pixabay/(.*)",
       "/api/studio/(.*)",
       "/api/telemetry/(.*)",

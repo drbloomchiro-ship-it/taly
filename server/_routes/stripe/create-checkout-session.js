@@ -16,7 +16,7 @@ import {
 import { getPlanBillingDefinition, resolveServerPlanPriceId } from "../../../lib/billing/plan-config.js";
 
 const PLAN_CHECKOUT_AUTH_TIMEOUT_MS = 20_000;
-const PLAN_CUSTOMER_STATE_DEADLINE_MS = 900;
+const PLAN_CUSTOMER_STATE_DEADLINE_MS = 250;
 const PLAN_LEGAL_ACCEPTANCE_DEADLINE_MS = 300;
 
 function normalizeBillingInterval(value = "monthly") {
