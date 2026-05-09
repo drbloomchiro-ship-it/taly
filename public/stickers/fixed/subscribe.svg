@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Subscribe sticker">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".32"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#fff" flood-opacity=".16"/>
+    </filter>
+    <linearGradient id="red" x1="94" x2="418" y1="122" y2="382" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff4e59"/>
+      <stop offset=".48" stop-color="#e91529"/>
+      <stop offset="1" stop-color="#a90818"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#shadow)">
+    <path fill="url(#red)" d="M86 202c0-44 36-80 80-80h180c44 0 80 36 80 80v110c0 44-36 80-80 80H166c-44 0-80-36-80-80V202Z"/>
+    <path fill="#fff" d="M225 198c0-9 10-15 18-10l74 44c8 5 8 17 0 22l-74 44c-8 5-18-1-18-10v-90Z"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" d="M118 210c0-30 24-54 54-54h168c30 0 54 24 54 54v93c0 30-24 54-54 54H172c-30 0-54-24-54-54v-93Z"/>
+  </g>
+  <text x="256" y="448" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="1">SUBSCRIBE</text>
+</svg>

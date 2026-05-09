@@ -1,0 +1,12 @@
+TALY
+
+Verify your email
+
+Confirm your email address to activate your TALY account and continue securely.
+
+Verify your email:
+{{ .ConfirmationURL }}
+
+If you did not create a TALY account, you can safely ignore this email.
+
+© 2026 TALY. All rights reserved.

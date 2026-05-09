@@ -1,0 +1,1 @@
+export const PUBLIC_BATTLE_FALLBACK_ROWS = [];

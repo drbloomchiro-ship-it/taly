@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260410-1215" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20260410-1215" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20260410-1215" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20260410-1215" />
+    <link
+      rel="preload"
+      as="image"
+      href="/brand/taly-launch-splash.jpeg"
+      fetchpriority="high"
+      media="(max-width: 900px), (pointer: coarse), (display-mode: standalone)"
+    />
+    <link rel="dns-prefetch" href="//stream.mux.com" />
+    <link rel="dns-prefetch" href="//image.mux.com" />
+    <link rel="preconnect" href="https://stream.mux.com" crossorigin />
+    <link rel="preconnect" href="https://image.mux.com" crossorigin />
+    <link rel="dns-prefetch" href="//eqxwavbmgodghkokgxpy.supabase.co" />
+    <link rel="preconnect" href="https://eqxwavbmgodghkokgxpy.supabase.co" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="application-name" content="TALY" />
+    <meta name="description" content="Watch battle videos, vote in real-time, and compete on TALY." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="TALY" />
+    <link rel="canonical" href="https://www.talyvote.com/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta property="og:url" content="https://www.talyvote.com/" />
+    <meta property="og:site_name" content="TALY" />
+    <meta property="og:title" content="TALY – Video Battles App" />
+    <meta property="og:description" content="Watch battle videos, vote in real-time, and compete on TALY." />
+    <meta property="og:image" content="https://www.talyvote.com/seo/taly-home-screenshot.png" />
+    <meta property="og:image:alt" content="TALY battle video app homepage" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TALY – Video Battles App" />
+    <meta name="twitter:description" content="Watch battle videos, vote in real-time, and compete on TALY." />
+    <meta name="twitter:image" content="https://www.talyvote.com/seo/taly-home-screenshot.png" />
+    <meta name="theme-color" content="#05070c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TALY" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.json" />
+    <script type="application/ld+json" data-taly-structured-data="primary">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "TALY",
+        "alternateName": "TALY – Video Battles App",
+        "url": "https://www.talyvote.com/",
+        "description": "Watch battle videos, vote in real-time, and compete on TALY.",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "iOS, Android, Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var path = window.location.pathname || "/";
+        var normalizedPath = path.length > 1 ? path.replace(/\/+$/, "") : path;
+        var isFastPublicRoute =
+          normalizedPath === "/" ||
+          normalizedPath === "/home" ||
+          normalizedPath === "/battles" ||
+          normalizedPath === "/feed" ||
+          normalizedPath === "/live";
+        var ua = navigator.userAgent || "";
+        var platform = navigator.platform || "";
+        var maxTouchPoints = Number(navigator.maxTouchPoints || 0);
+        var isAppleDevice = /iPhone|iPad|iPod/i.test(ua) || (platform === "MacIntel" && maxTouchPoints > 1);
+        var isIpad = /iPad/i.test(ua) || (platform === "MacIntel" && maxTouchPoints > 1);
+        var isMobileDevice = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(ua);
+        var isNarrowViewport = false;
+        var isCoarsePointer = false;
+        var isStandalone = false;
+        var isNativeApple = false;
+
+        try {
+          isNarrowViewport = Boolean(window.matchMedia && window.matchMedia("(max-width: 767px)").matches);
+        } catch (error) {}
+
+        try {
+          isCoarsePointer = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        } catch (error) {}
+
+        try {
+          isStandalone =
+            Boolean(window.navigator.standalone) ||
+            Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        } catch (error) {}
+
+        try {
+          isNativeApple =
+            isAppleDevice &&
+            Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+        } catch (error) {}
+
+        var shouldShowLaunchSplash =
+          isNativeApple || isMobileDevice || isNarrowViewport || isCoarsePointer || (isStandalone && maxTouchPoints > 0);
+
+        root.classList.toggle("taly-fast-public-route", isFastPublicRoute);
+        root.classList.toggle("taly-apple-device", isAppleDevice);
+        root.classList.toggle("taly-ipad-device", isIpad);
+        root.classList.toggle("taly-apple-standalone", isAppleDevice && isStandalone);
+        root.classList.toggle("taly-apple-native", isNativeApple);
+        root.classList.toggle("taly-mobile-launch-splash-target", shouldShowLaunchSplash);
+
+        var stableBattleHeight = 0;
+        var stableBattleWidth = 0;
+
+        var setPixelMetric = function (name, value) {
+          if (!value || value < 1) {
+            return;
+          }
+
+          var nextValue = Math.round(value) + "px";
+          if (root.style.getPropertyValue(name) !== nextValue) {
+            root.style.setProperty(name, nextValue);
+          }
+        };
+
+        var applyViewportMetrics = function (event) {
+          var viewport = window.visualViewport;
+          var innerHeight = window.innerHeight || root.clientHeight || 0;
+          var innerWidth = window.innerWidth || root.clientWidth || 0;
+          var viewportHeight = viewport && viewport.height ? viewport.height : innerHeight;
+          var viewportWidth = viewport && viewport.width ? viewport.width : innerWidth;
+          var viewportOffsetTop = viewport && typeof viewport.offsetTop === "number" ? viewport.offsetTop : 0;
+          var viewportOffsetBottom = Math.max(0, innerHeight - (viewportHeight + viewportOffsetTop));
+          var nextBattleHeight = Math.round(viewportHeight || innerHeight || 0);
+          var nextBattleWidth = Math.round(viewportWidth || innerWidth || 0);
+          var eventType = event && event.type ? event.type : "";
+          var widthChanged = stableBattleWidth && Math.abs(nextBattleWidth - stableBattleWidth) > 2;
+          var heightChangedSignificantly = stableBattleHeight && Math.abs(nextBattleHeight - stableBattleHeight) > 140;
+          var shouldResetStableBattleHeight =
+            !stableBattleHeight ||
+            eventType === "orientationchange" ||
+            widthChanged ||
+            heightChangedSignificantly;
+
+          if (shouldResetStableBattleHeight) {
+            stableBattleHeight = Math.round(innerHeight || nextBattleHeight || 0);
+            stableBattleWidth = Math.round(innerWidth || nextBattleWidth || 0);
+          }
+
+          setPixelMetric("--taly-app-height", innerHeight || viewportHeight);
+          setPixelMetric("--taly-app-width", viewportWidth);
+          setPixelMetric("--taly-battle-height", stableBattleHeight || innerHeight || viewportHeight);
+          setPixelMetric("--taly-ipad-battle-height", stableBattleHeight || innerHeight || viewportHeight);
+          setPixelMetric("--taly-visual-viewport-offset-top", Math.max(0, viewportOffsetTop));
+          setPixelMetric("--taly-visual-viewport-offset-bottom", viewportOffsetBottom);
+        };
+
+        applyViewportMetrics();
+        window.addEventListener("resize", applyViewportMetrics, { passive: true });
+        window.addEventListener("orientationchange", applyViewportMetrics);
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", applyViewportMetrics, { passive: true });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var MIN_SPLASH_MS = 320;
+        var MIN_IMAGE_VISIBLE_MS = 260;
+        var MAX_SPLASH_MS = 1100;
+        var root = document.documentElement;
+
+        if (!root.classList.contains("taly-mobile-launch-splash-target")) {
+          root.classList.add("taly-launch-splash-done");
+          return;
+        }
+
+        var startedAt =
+          window.performance && typeof window.performance.now === "function"
+            ? window.performance.now()
+            : Date.now();
+        var released = false;
+        var observer = null;
+        var imageReadyAt = 0;
+
+        var getElapsed = function () {
+          var now =
+            window.performance && typeof window.performance.now === "function"
+              ? window.performance.now()
+              : Date.now();
+          return now - startedAt;
+        };
+
+        var finishRelease = function () {
+          root.classList.add("taly-launch-splash-done");
+        };
+
+        var releaseSplash = function (force) {
+          if (released) {
+            return;
+          }
+
+          released = true;
+          if (observer) {
+            observer.disconnect();
+          }
+
+          var elapsed = getElapsed();
+          var targetReleaseAt = force
+            ? elapsed
+            : Math.min(
+                MAX_SPLASH_MS,
+                Math.max(MIN_SPLASH_MS, imageReadyAt ? imageReadyAt + MIN_IMAGE_VISIBLE_MS : MIN_SPLASH_MS),
+              );
+
+          window.setTimeout(finishRelease, Math.max(0, targetReleaseAt - elapsed));
+        };
+
+        var releaseIfReady = function () {
+          if (root.classList.contains("taly-app-ready") && imageReadyAt) {
+            releaseSplash();
+          }
+        };
+
+        var markImageReady = function () {
+          if (!imageReadyAt) {
+            imageReadyAt = getElapsed();
+          }
+
+          releaseIfReady();
+        };
+
+        var splashImage = new Image();
+        splashImage.decoding = "async";
+        splashImage.fetchPriority = "high";
+        splashImage.src = "/brand/taly-launch-splash.jpeg";
+
+        if (splashImage.complete && splashImage.naturalWidth > 0) {
+          markImageReady();
+        } else {
+          splashImage.addEventListener("load", markImageReady, { once: true });
+          splashImage.addEventListener("error", markImageReady, { once: true });
+        }
+
+        if ("MutationObserver" in window) {
+          observer = new MutationObserver(releaseIfReady);
+          observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+        }
+
+        window.setTimeout(releaseIfReady, 0);
+        window.setTimeout(function () {
+          if (!imageReadyAt) {
+            imageReadyAt = getElapsed();
+          }
+
+          releaseSplash(true);
+        }, MAX_SPLASH_MS);
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        min-height: var(--taly-app-height, 100%);
+        background: #05070c;
+      }
+
+      body {
+        color: #fff;
+        min-height: 100vh;
+        min-height: 100dvh;
+        min-height: var(--taly-app-height, 100dvh);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      #root {
+        min-height: 100vh;
+        min-height: 100dvh;
+        min-height: var(--taly-app-height, 100dvh);
+      }
+
+      #taly-launch-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: none;
+        overflow: hidden;
+        background: #020205;
+        opacity: 1;
+        pointer-events: none;
+        transition: opacity 80ms ease, visibility 80ms ease;
+        visibility: visible;
+      }
+
+      #taly-launch-splash img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      html.taly-mobile-launch-splash-target:not(.taly-launch-splash-done) #taly-launch-splash {
+        display: block;
+        background-image: url("/brand/taly-launch-splash.jpeg");
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+
+      html.taly-launch-splash-done #taly-launch-splash {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #taly-launch-splash {
+          transition: none;
+        }
+      }
+    </style>
+    <title>TALY – Video Battles App</title>
+  </head>
+  <body>
+    <div id="taly-launch-splash" aria-hidden="true">
+      <img src="/brand/taly-launch-splash.jpeg" data-src="/brand/taly-launch-splash.jpeg" alt="" loading="eager" decoding="async" fetchpriority="high" />
+    </div>
+    <script>
+      (function () {
+        if (!document.documentElement.classList.contains("taly-mobile-launch-splash-target")) {
+          return;
+        }
+
+        var img = document.querySelector("#taly-launch-splash img[data-src]");
+        if (img && !img.getAttribute("src")) {
+          img.setAttribute("src", img.getAttribute("data-src"));
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

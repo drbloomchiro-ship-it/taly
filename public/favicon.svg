@@ -1,0 +1,20 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fav-cyan" x1="54" y1="138" x2="92" y2="138" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55D9FF"/>
+      <stop offset="1" stop-color="#6BE9FF"/>
+    </linearGradient>
+    <linearGradient id="fav-violet" x1="106" y1="124" x2="144" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A79BFF"/>
+      <stop offset="1" stop-color="#9F7BFF"/>
+    </linearGradient>
+    <linearGradient id="fav-magenta" x1="160" y1="108" x2="198" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F27AFF"/>
+      <stop offset="1" stop-color="#FF58CE"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="54" y="92" width="34" height="112" rx="17" transform="rotate(14 54 92)" fill="url(#fav-cyan)"/>
+  <rect x="106" y="74" width="34" height="132" rx="17" transform="rotate(14 106 74)" fill="url(#fav-violet)"/>
+  <rect x="160" y="52" width="34" height="156" rx="17" transform="rotate(14 160 52)" fill="url(#fav-magenta)"/>
+</svg>

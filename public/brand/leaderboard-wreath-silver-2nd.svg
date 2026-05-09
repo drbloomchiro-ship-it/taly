@@ -1,0 +1,46 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="silverLeaf" x1="40" y1="18" x2="116" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.28" stop-color="#E4E9F2"/>
+      <stop offset="0.6" stop-color="#AAB4C3"/>
+      <stop offset="1" stop-color="#5B6677"/>
+    </linearGradient>
+    <linearGradient id="silverText" x1="64" y1="50" x2="98" y2="105" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#E0E6F0"/>
+      <stop offset="1" stop-color="#6A7486"/>
+    </linearGradient>
+    <filter id="silverGlow" x="12" y="10" width="136" height="140" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.92 0 1 0 0 0.95 0 0 1 0 1 0 0 0 0.24 0"/>
+      <feBlend in="SourceGraphic" mode="screen"/>
+    </filter>
+  </defs>
+  <g filter="url(#silverGlow)">
+    <g stroke="url(#silverLeaf)" stroke-width="4.2" stroke-linecap="round">
+      <path d="M44 114C29 99 22 79 24 60C27 39 38 24 54 14"/>
+      <path d="M116 114C131 99 138 79 136 60C133 39 122 24 106 14"/>
+      <path d="M58 126C69 132 75 135 80 136C85 135 91 132 102 126"/>
+    </g>
+    <g fill="url(#silverLeaf)" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="0.9">
+      <ellipse cx="43" cy="27" rx="7" ry="14" transform="rotate(-34 43 27)"/>
+      <ellipse cx="35" cy="41" rx="7" ry="14" transform="rotate(-44 35 41)"/>
+      <ellipse cx="30" cy="56" rx="7" ry="14" transform="rotate(-55 30 56)"/>
+      <ellipse cx="29" cy="72" rx="7" ry="14" transform="rotate(-66 29 72)"/>
+      <ellipse cx="33" cy="88" rx="7" ry="14" transform="rotate(-78 33 88)"/>
+      <ellipse cx="42" cy="101" rx="7" ry="14" transform="rotate(-92 42 101)"/>
+      <ellipse cx="54" cy="114" rx="7" ry="14" transform="rotate(-108 54 114)"/>
+      <ellipse cx="67" cy="123" rx="7" ry="13" transform="rotate(-122 67 123)"/>
+      <ellipse cx="117" cy="27" rx="7" ry="14" transform="rotate(34 117 27)"/>
+      <ellipse cx="125" cy="41" rx="7" ry="14" transform="rotate(44 125 41)"/>
+      <ellipse cx="130" cy="56" rx="7" ry="14" transform="rotate(55 130 56)"/>
+      <ellipse cx="131" cy="72" rx="7" ry="14" transform="rotate(66 131 72)"/>
+      <ellipse cx="127" cy="88" rx="7" ry="14" transform="rotate(78 127 88)"/>
+      <ellipse cx="118" cy="101" rx="7" ry="14" transform="rotate(92 118 101)"/>
+      <ellipse cx="106" cy="114" rx="7" ry="14" transform="rotate(108 106 114)"/>
+      <ellipse cx="93" cy="123" rx="7" ry="13" transform="rotate(122 93 123)"/>
+    </g>
+  </g>
+  <text x="80" y="90" text-anchor="middle" fill="url(#silverText)" font-family="Georgia, Times New Roman, serif" font-size="34" font-weight="700">2nd</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg width="1092" height="328" viewBox="0 0 1092 328" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wordmark-cyan" x1="112" y1="118" x2="164" y2="314" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9F8FF"/>
+      <stop offset="0.44" stop-color="#6FE3FF"/>
+      <stop offset="1" stop-color="#49CFFF"/>
+    </linearGradient>
+    <linearGradient id="wordmark-blue" x1="180" y1="98" x2="238" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9DEBFF"/>
+      <stop offset="0.46" stop-color="#78A8FF"/>
+      <stop offset="1" stop-color="#A260FF"/>
+    </linearGradient>
+    <linearGradient id="wordmark-magenta" x1="252" y1="70" x2="320" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB9FF"/>
+      <stop offset="0.48" stop-color="#F254FF"/>
+      <stop offset="1" stop-color="#FF73C7"/>
+    </linearGradient>
+    <radialGradient id="wordmark-floor" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(212 282) rotate(90) scale(46 118)">
+      <stop stop-color="#F764FF" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#8E5CFF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#46D1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wordmark-floor-ring" x1="108" y1="284" x2="318" y2="284" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#73E4FF" stop-opacity="0.05"/>
+      <stop offset="0.2" stop-color="#87F3FF" stop-opacity="0.88"/>
+      <stop offset="0.58" stop-color="#D373FF" stop-opacity="0.74"/>
+      <stop offset="1" stop-color="#F868FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wordmark-glow" x="28" y="0" width="376" height="328" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.34 0"/>
+      <feBlend in="SourceGraphic" mode="screen"/>
+    </filter>
+    <filter id="wordmark-floor-blur" x="60" y="238" width="304" height="88" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <linearGradient id="wordmark-fill" x1="404" y1="88" x2="964" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFEFE"/>
+      <stop offset="1" stop-color="#F4F5F7"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#wordmark-floor-blur)">
+    <ellipse cx="214" cy="284" rx="94" ry="26" fill="url(#wordmark-floor)"/>
+  </g>
+  <path d="M104 284C152 272 214 266 314 272" stroke="url(#wordmark-floor-ring)" stroke-width="10" stroke-linecap="round"/>
+
+  <g filter="url(#wordmark-glow)">
+    <rect x="122" y="128" width="48" height="148" rx="24" transform="rotate(18 122 128)" fill="url(#wordmark-cyan)"/>
+    <rect x="194" y="104" width="48" height="184" rx="24" transform="rotate(18 194 104)" fill="url(#wordmark-blue)"/>
+    <rect x="268" y="72" width="48" height="216" rx="24" transform="rotate(18 268 72)" fill="url(#wordmark-magenta)"/>
+  </g>
+
+  <text
+    x="396"
+    y="226"
+    fill="url(#wordmark-fill)"
+    font-family="Arial Black, SF Pro Display, Plus Jakarta Sans, system-ui, sans-serif"
+    font-size="168"
+    font-weight="900"
+    letter-spacing="3"
+  >TALY</text>
+</svg>

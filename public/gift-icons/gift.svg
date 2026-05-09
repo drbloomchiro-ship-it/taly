@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="giftBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="giftGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8a3"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="30" width="52" height="36" rx="6" fill="url(#giftBlue)"/>
+  <rect x="36" y="30" width="8" height="36" fill="url(#giftGold)"/>
+  <rect x="18" y="22" width="44" height="12" rx="6" fill="url(#giftGold)"/>
+  <path d="M40 22c-6-10-16-8-16-2 0 6 10 6 16 2z" fill="#fbbf24"/>
+  <path d="M40 22c6-10 16-8 16-2 0 6-10 6-16 2z" fill="#f59e0b"/>
+</svg>

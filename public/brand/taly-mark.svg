@@ -1,0 +1,49 @@
+<svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="taly-cyan" x1="54" y1="78" x2="92" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9F8FF"/>
+      <stop offset="0.44" stop-color="#6FE3FF"/>
+      <stop offset="1" stop-color="#49CFFF"/>
+    </linearGradient>
+    <linearGradient id="taly-blue" x1="96" y1="60" x2="138" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9DEBFF"/>
+      <stop offset="0.46" stop-color="#78A8FF"/>
+      <stop offset="1" stop-color="#A260FF"/>
+    </linearGradient>
+    <linearGradient id="taly-magenta" x1="138" y1="36" x2="184" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB9FF"/>
+      <stop offset="0.48" stop-color="#F254FF"/>
+      <stop offset="1" stop-color="#FF73C7"/>
+    </linearGradient>
+    <radialGradient id="mark-floor" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(106 176) rotate(90) scale(18 54)">
+      <stop stop-color="#F764FF" stop-opacity="0.82"/>
+      <stop offset="0.58" stop-color="#8E5CFF" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#46D1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark-floor-ring" x1="56" y1="177" x2="158" y2="177" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#73E4FF" stop-opacity="0.04"/>
+      <stop offset="0.18" stop-color="#87F3FF" stop-opacity="0.9"/>
+      <stop offset="0.62" stop-color="#D373FF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#F868FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="mark-glow" x="-10" y="-10" width="240" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.34 0"/>
+      <feBlend in="SourceGraphic" mode="screen"/>
+    </filter>
+    <filter id="mark-floor-blur" x="36" y="146" width="140" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#mark-floor-blur)">
+    <ellipse cx="106" cy="176" rx="42" ry="13" fill="url(#mark-floor)"/>
+  </g>
+  <path d="M58 177C82 171 108 169 158 172" stroke="url(#mark-floor-ring)" stroke-width="6" stroke-linecap="round"/>
+
+  <g filter="url(#mark-glow)">
+    <rect x="54" y="82" width="28" height="90" rx="14" transform="rotate(18 54 82)" fill="url(#taly-cyan)"/>
+    <rect x="98" y="60" width="28" height="114" rx="14" transform="rotate(18 98 60)" fill="url(#taly-blue)"/>
+    <rect x="142" y="34" width="28" height="138" rx="14" transform="rotate(18 142 34)" fill="url(#taly-magenta)"/>
+  </g>
+</svg>

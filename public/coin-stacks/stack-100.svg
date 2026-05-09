@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="TALY coin stack">
+  <defs>
+    <radialGradient id="coinFace" cx="30%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fff6cf"/>
+      <stop offset="45%" stop-color="#f7d070"/>
+      <stop offset="100%" stop-color="#d28a1c"/>
+    </radialGradient>
+    <linearGradient id="coinEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7c760"/>
+      <stop offset="55%" stop-color="#e29a2b"/>
+      <stop offset="100%" stop-color="#b56b12"/>
+    </linearGradient>
+    <linearGradient id="talyMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7b94b"/>
+      <stop offset="100%" stop-color="#b86a15"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="none"/>
+  <g transform="translate(128 150)">
+    <ellipse cx="0" cy="-6" rx="34" ry="12" fill="url(#coinFace)"/>
+    <rect x="-34" y="-6" width="68" height="16" rx="8" fill="url(#coinEdge)"/>
+    <ellipse cx="0" cy="10" rx="34" ry="12" fill="url(#coinFace)"/>
+    <g transform="translate(0 -8)">
+      <rect x="-12" y="-6" width="8" height="20" rx="4" fill="url(#talyMark)"/>
+      <rect x="-2" y="-10" width="8" height="28" rx="4" fill="url(#talyMark)"/>
+      <rect x="8" y="-14" width="8" height="36" rx="4" fill="url(#talyMark)"/>
+    </g>
+  </g>
+</svg>

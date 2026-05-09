@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /auth/
+Disallow: /accept-terms
+Disallow: /messages
+Disallow: /notifications
+Disallow: /wallet
+Disallow: /profile
+Disallow: /studio
+Disallow: /admin
+
+Sitemap: https://www.talyvote.com/sitemap.xml

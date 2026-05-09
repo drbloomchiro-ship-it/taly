@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Bunny Hop sticker">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".34"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#fff" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path fill="#f8fafc" d="M162 196c-29-56-56-103-90-130-16-13-35 3-28 23 16 47 50 92 91 127l27-20Z"/>
+    <path fill="#f7b6bd" d="M143 191c-21-40-43-77-70-102 12 42 40 78 74 106l-4-4Z"/>
+    <path fill="#f8fafc" d="M194 180c0-61 12-113 37-151 12-18 38-11 39 11 3 58-16 110-48 153l-28-13Z"/>
+    <path fill="#f7b6bd" d="M213 177c1-45 10-87 27-121 3 44-11 86-36 124l9-3Z"/>
+    <path fill="#f8fafc" d="M90 278c22-66 91-96 170-85 70 10 129 55 158 125l39 14c12 4 16 20 7 29l-39 40c-9 9-23 11-34 4l-47-31c-50 20-115 18-166-4l-45 21c-17 8-37-4-37-23v-38c-13-14-16-32-6-52Z"/>
+    <path fill="#dce3eb" d="M223 381c-24-4-46-12-65-23 28 2 57 1 88-6l-23 29Z"/>
+    <circle cx="150" cy="245" r="18" fill="#1b2029"/>
+    <circle cx="156" cy="239" r="6" fill="#fff"/>
+    <path fill="#f49aa8" d="M105 268c14 0 28-5 42-15-2 20-19 32-42 15Z"/>
+    <circle cx="406" cy="301" r="22" fill="#fff"/>
+    <path fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-width="34" d="M344 370c7 32 27 55 60 67"/>
+    <path fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-width="34" d="M192 362c-6 33-25 57-56 72"/>
+  </g>
+</svg>

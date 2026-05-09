@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="dumbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="32" width="12" height="16" rx="4" fill="url(#dumbGrad)"/>
+  <rect x="24" y="34" width="8" height="12" rx="3" fill="#1f2937"/>
+  <rect x="32" y="38" width="16" height="4" rx="2" fill="#94a3b8"/>
+  <rect x="48" y="34" width="8" height="12" rx="3" fill="#1f2937"/>
+  <rect x="58" y="32" width="12" height="16" rx="4" fill="url(#dumbGrad)"/>
+</svg>

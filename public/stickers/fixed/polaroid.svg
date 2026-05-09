@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Polaroid sticker">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".35"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#fff" flood-opacity=".18"/>
+    </filter>
+    <linearGradient id="body" x1="116" x2="396" y1="102" y2="382" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset=".55" stop-color="#d9e0e8"/>
+      <stop offset="1" stop-color="#a9b4c0"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#shadow)">
+    <path fill="url(#body)" d="M95 147c0-36 29-65 65-65h192c36 0 65 29 65 65v183c0 36-29 65-65 65H160c-36 0-65-29-65-65V147Z"/>
+    <path fill="#161a22" d="M95 202h322v123H95z"/>
+    <rect width="86" height="72" x="299" y="118" fill="#1d222d" rx="16"/>
+    <circle cx="342" cy="154" r="25" fill="#05070a"/>
+    <circle cx="342" cy="154" r="13" fill="#3dd5ff" opacity=".6"/>
+    <circle cx="220" cy="218" r="61" fill="#0b1017"/>
+    <circle cx="220" cy="218" r="43" fill="#142033"/>
+    <circle cx="220" cy="218" r="22" fill="#33d6ff"/>
+    <circle cx="220" cy="218" r="10" fill="#061017"/>
+    <circle cx="148" cy="151" r="33" fill="#f4f6f8"/>
+    <circle cx="148" cy="243" r="18" fill="#ff3c45"/>
+    <path fill="#ef4444" d="M196 111h72v17h-72z"/>
+    <path fill="#facc15" d="M208 111h72v17h-72z"/>
+    <path fill="#22c55e" d="M220 111h72v17h-72z"/>
+    <path fill="#38bdf8" d="M232 111h72v17h-72z"/>
+    <path fill="#fff" d="M96 328h320v28H96z" opacity=".72"/>
+  </g>
+</svg>

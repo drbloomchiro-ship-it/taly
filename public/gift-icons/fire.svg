@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="fireGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffd07a"/>
+      <stop offset="0.55" stop-color="#ff8c2a"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 10c8 10 4 16 14 24 6 5 8 11 8 18 0 14-11 25-22 25S18 66 18 52c0-8 4-14 10-19 8-6 6-12 12-23z" fill="url(#fireGrad)"/>
+  <path d="M40 34c4 5 2 8 7 12 3 2 4 5 4 8 0 7-5 12-11 12s-11-5-11-12c0-4 2-7 6-10 5-4 4-7 5-10z" fill="#ffef9d"/>
+</svg>

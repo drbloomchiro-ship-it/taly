@@ -1,0 +1,635 @@
+begin;
+
+create extension if not exists pgcrypto;
+
+create table if not exists public.users (
+  id uuid primary key,
+  email text,
+  display_name text,
+  username text unique,
+  avatar_url text,
+  has_accepted_terms boolean default false,
+  accepted_terms_version text,
+  created_at timestamptz default now()
+);
+
+alter table public.users
+  add column if not exists email text,
+  add column if not exists display_name text,
+  add column if not exists username text,
+  add column if not exists avatar_url text,
+  add column if not exists has_accepted_terms boolean default false,
+  add column if not exists accepted_terms_version text,
+  add column if not exists created_at timestamptz default now();
+
+create unique index if not exists users_username_unique_idx
+  on public.users (lower(username));
+
+alter table public.users enable row level security;
+
+create table if not exists public.public_profiles (
+  id uuid primary key references public.users(id) on delete cascade,
+  username text,
+  display_name text,
+  avatar_url text,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+create unique index if not exists public_profiles_username_unique_idx
+  on public.public_profiles (lower(username))
+  where username is not null;
+
+create or replace function public.sync_public_profile_from_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.public_profiles (id, username, display_name, avatar_url, created_at, updated_at)
+  values (new.id, new.username, new.display_name, new.avatar_url, coalesce(new.created_at, now()), now())
+  on conflict (id) do update set
+    username = excluded.username,
+    display_name = excluded.display_name,
+    avatar_url = excluded.avatar_url,
+    created_at = excluded.created_at,
+    updated_at = now();
+
+  return new;
+end;
+$$;
+
+drop trigger if exists users_sync_public_profile on public.users;
+create trigger users_sync_public_profile
+after insert or update of username, display_name, avatar_url, created_at
+on public.users
+for each row
+execute function public.sync_public_profile_from_user();
+
+insert into public.public_profiles (id, username, display_name, avatar_url, created_at, updated_at)
+select id, username, display_name, avatar_url, coalesce(created_at, now()), now()
+from public.users
+on conflict (id) do update set
+  username = excluded.username,
+  display_name = excluded.display_name,
+  avatar_url = excluded.avatar_url,
+  created_at = excluded.created_at,
+  updated_at = now();
+
+alter table public.public_profiles enable row level security;
+
+drop policy if exists "public users read users" on public.users;
+drop policy if exists "authenticated users read own user row" on public.users;
+create policy "authenticated users read own user row"
+on public.users
+for select
+to authenticated
+using ((select auth.uid()) = id);
+
+drop policy if exists "authenticated users upsert own user row" on public.users;
+drop policy if exists "authenticated users insert own user row" on public.users;
+drop policy if exists "authenticated users update own user row" on public.users;
+drop policy if exists "authenticated users delete own user row" on public.users;
+create policy "authenticated users insert own user row"
+on public.users
+for insert
+to authenticated
+with check ((select auth.uid()) = id);
+
+create policy "authenticated users update own user row"
+on public.users
+for update
+to authenticated
+using ((select auth.uid()) = id)
+with check ((select auth.uid()) = id);
+
+create policy "authenticated users delete own user row"
+on public.users
+for delete
+to authenticated
+using ((select auth.uid()) = id);
+
+drop policy if exists "public read public profiles" on public.public_profiles;
+create policy "public read public profiles"
+on public.public_profiles
+for select
+to anon, authenticated
+using (true);
+
+grant select on public.public_profiles to anon, authenticated;
+revoke select on public.users from anon;
+
+create table if not exists public.user_consents (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.users(id) on delete cascade,
+  email text,
+  agreed_to_terms boolean not null default true,
+  terms_version text not null,
+  ip_address text,
+  user_agent text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists user_consents_user_id_idx
+  on public.user_consents (user_id, created_at desc);
+
+create index if not exists user_consents_email_idx
+  on public.user_consents (lower(email), created_at desc);
+
+create index if not exists user_consents_terms_version_idx
+  on public.user_consents (terms_version, created_at desc);
+
+alter table public.user_consents enable row level security;
+
+drop policy if exists "authenticated users read own user consents" on public.user_consents;
+create policy "authenticated users read own user consents"
+on public.user_consents
+for select
+using (auth.uid() = user_id);
+
+create table if not exists public.user_app_state (
+  user_id uuid primary key references public.users(id) on delete cascade,
+  creator_profile jsonb default '{}'::jsonb,
+  coin_wallet jsonb default '{}'::jsonb,
+  creator_earnings jsonb default '{}'::jsonb,
+  creator_monetization jsonb default '{}'::jsonb,
+  billing_state jsonb default '{}'::jsonb,
+  updated_at timestamptz default now()
+);
+
+alter table public.user_app_state
+  add column if not exists creator_profile jsonb default '{}'::jsonb,
+  add column if not exists coin_wallet jsonb default '{}'::jsonb,
+  add column if not exists creator_earnings jsonb default '{}'::jsonb,
+  add column if not exists creator_monetization jsonb default '{}'::jsonb,
+  add column if not exists billing_state jsonb default '{}'::jsonb,
+  add column if not exists updated_at timestamptz default now();
+
+alter table public.user_app_state enable row level security;
+
+drop policy if exists "Users can access own app state" on public.user_app_state;
+create policy "Users can access own app state"
+on public.user_app_state
+for select
+using (auth.uid() = user_id);
+
+drop policy if exists "Users can insert own app state" on public.user_app_state;
+create policy "Users can insert own app state"
+on public.user_app_state
+for insert
+with check (auth.uid() = user_id);
+
+drop policy if exists "Users can update own app state" on public.user_app_state;
+create policy "Users can update own app state"
+on public.user_app_state
+for update
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
+
+create table if not exists public.payments (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.users(id) on delete cascade,
+  stripe_session_id text not null unique,
+  amount integer not null default 0,
+  type text not null check (type in ('coins', 'plan')),
+  metadata jsonb default '{}'::jsonb,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists payments_user_id_idx on public.payments (user_id);
+create index if not exists payments_type_idx on public.payments (type);
+create index if not exists payments_created_at_idx on public.payments (created_at desc);
+
+alter table public.payments enable row level security;
+
+drop policy if exists "payments no client access" on public.payments;
+create policy "payments no client access"
+on public.payments
+for all
+to authenticated, anon
+using (false)
+with check (false);
+
+create table if not exists public.legal_document_versions (
+  id text primary key,
+  document_type text not null check (document_type in ('terms', 'privacy')),
+  version text not null,
+  content_hash text not null,
+  effective_at timestamptz not null,
+  archived_html_or_markdown text not null,
+  published_url text not null,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create unique index if not exists legal_document_versions_document_version_idx
+  on public.legal_document_versions (document_type, version);
+
+create table if not exists public.terms_acceptances (
+  id text primary key,
+  user_id uuid null,
+  email text null,
+  accepted_at_utc timestamptz not null,
+  ip_address text null,
+  user_agent text null,
+  session_id text null,
+  context text not null,
+  path text not null,
+  terms_version text not null,
+  terms_hash text not null,
+  privacy_version text not null,
+  privacy_hash text not null,
+  checkbox_value boolean not null check (checkbox_value is true),
+  checkbox_label_text text not null,
+  esign_notice_text text not null,
+  button_clicked text not null,
+  button_label text not null,
+  locale text null,
+  platform text null,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists terms_acceptances_user_id_idx
+  on public.terms_acceptances (user_id, accepted_at_utc desc);
+
+create index if not exists terms_acceptances_email_idx
+  on public.terms_acceptances (lower(email), accepted_at_utc desc);
+
+create index if not exists terms_acceptances_context_idx
+  on public.terms_acceptances (context, accepted_at_utc desc);
+
+create index if not exists terms_acceptances_terms_version_idx
+  on public.terms_acceptances (terms_version, accepted_at_utc desc);
+
+create index if not exists terms_acceptances_privacy_version_idx
+  on public.terms_acceptances (privacy_version, accepted_at_utc desc);
+
+create index if not exists terms_acceptances_path_idx
+  on public.terms_acceptances (path, accepted_at_utc desc);
+
+create table if not exists public.creator_agreement_acceptances (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete restrict,
+  email text,
+  username text,
+  display_name text,
+  full_name text not null,
+  agreement_version text not null,
+  accepted_at_utc timestamptz not null default timezone('utc', now()),
+  ip_address text,
+  user_agent text,
+  country text,
+  session_id text,
+  context text not null,
+  path text not null,
+  source_route text,
+  checkbox_value boolean not null default true,
+  button_clicked text not null,
+  acceptance_event_name text,
+  electronic_signature_method text,
+  typed_name_present boolean not null default true,
+  review_completed boolean not null default true,
+  review_method text not null,
+  locale text,
+  platform text,
+  metadata_json jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default timezone('utc', now()),
+  constraint creator_agreement_acceptances_version_unique unique (user_id, agreement_version),
+  constraint creator_agreement_acceptances_full_name_check check (char_length(trim(full_name)) > 1),
+  constraint creator_agreement_acceptances_review_method_check check (review_method in ('scroll', 'view_full_agreement'))
+);
+
+alter table public.creator_agreement_acceptances
+  add column if not exists username text,
+  add column if not exists display_name text,
+  add column if not exists source_route text,
+  add column if not exists acceptance_event_name text,
+  add column if not exists electronic_signature_method text,
+  add column if not exists typed_name_present boolean not null default true,
+  add column if not exists metadata_json jsonb not null default '{}'::jsonb;
+
+create index if not exists creator_agreement_acceptances_user_id_idx
+  on public.creator_agreement_acceptances (user_id, accepted_at_utc desc);
+
+create index if not exists creator_agreement_acceptances_email_idx
+  on public.creator_agreement_acceptances (email, accepted_at_utc desc);
+
+create index if not exists creator_agreement_acceptances_username_idx
+  on public.creator_agreement_acceptances (username, accepted_at_utc desc);
+
+create index if not exists creator_agreement_acceptances_display_name_idx
+  on public.creator_agreement_acceptances (display_name, accepted_at_utc desc);
+
+create index if not exists creator_agreement_acceptances_country_idx
+  on public.creator_agreement_acceptances (country, accepted_at_utc desc);
+
+create table if not exists public.creator_agreement_audit_events (
+  id uuid primary key default gen_random_uuid(),
+  acceptance_id uuid not null references public.creator_agreement_acceptances(id) on delete restrict,
+  event_type text not null,
+  user_id uuid not null references auth.users(id) on delete restrict,
+  agreement_version text not null,
+  ip_address text,
+  timestamp_utc timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists creator_agreement_audit_events_acceptance_idx
+  on public.creator_agreement_audit_events (acceptance_id, timestamp_utc desc);
+
+create or replace function public.taly_prevent_creator_agreement_mutation()
+returns trigger
+language plpgsql
+as $$
+begin
+  raise exception 'creator agreement records are immutable';
+end;
+$$;
+
+drop trigger if exists creator_agreement_acceptances_no_update on public.creator_agreement_acceptances;
+create trigger creator_agreement_acceptances_no_update
+before update on public.creator_agreement_acceptances
+for each row
+execute function public.taly_prevent_creator_agreement_mutation();
+
+drop trigger if exists creator_agreement_acceptances_no_delete on public.creator_agreement_acceptances;
+create trigger creator_agreement_acceptances_no_delete
+before delete on public.creator_agreement_acceptances
+for each row
+execute function public.taly_prevent_creator_agreement_mutation();
+
+drop trigger if exists creator_agreement_audit_events_no_update on public.creator_agreement_audit_events;
+create trigger creator_agreement_audit_events_no_update
+before update on public.creator_agreement_audit_events
+for each row
+execute function public.taly_prevent_creator_agreement_mutation();
+
+drop trigger if exists creator_agreement_audit_events_no_delete on public.creator_agreement_audit_events;
+create trigger creator_agreement_audit_events_no_delete
+before delete on public.creator_agreement_audit_events
+for each row
+execute function public.taly_prevent_creator_agreement_mutation();
+
+create or replace function public.taly_log_creator_agreement_acceptance()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.creator_agreement_audit_events (
+    acceptance_id,
+    event_type,
+    user_id,
+    agreement_version,
+    ip_address,
+    timestamp_utc
+  )
+  values (
+    new.id,
+    'creator_agreement_esigned',
+    new.user_id,
+    new.agreement_version,
+    new.ip_address,
+    new.accepted_at_utc
+  );
+
+  return new;
+end;
+$$;
+
+drop trigger if exists creator_agreement_acceptance_audit_trigger on public.creator_agreement_acceptances;
+create trigger creator_agreement_acceptance_audit_trigger
+after insert on public.creator_agreement_acceptances
+for each row
+execute function public.taly_log_creator_agreement_acceptance();
+
+create or replace function public.taly_creator_agreement_admin_summary(
+  search_text text default null,
+  agreement_version_filter text default null,
+  accepted_from_filter timestamptz default null,
+  accepted_to_filter timestamptz default null,
+  country_filter text default null,
+  typed_name_present_filter boolean default null,
+  consent_checkbox_filter boolean default null
+)
+returns table (
+  total_acceptances bigint,
+  unique_creators bigint,
+  latest_agreement_version text,
+  acceptances_last_7_days bigint
+)
+language sql
+security definer
+set search_path = public
+as $$
+  with filtered as (
+    select *
+    from public.creator_agreement_acceptances
+    where (
+      search_text is null
+      or search_text = ''
+      or user_id::text = search_text
+      or coalesce(username, '') ilike '%' || search_text || '%'
+      or coalesce(display_name, '') ilike '%' || search_text || '%'
+      or coalesce(full_name, '') ilike '%' || search_text || '%'
+    )
+      and (agreement_version_filter is null or agreement_version = agreement_version_filter)
+      and (accepted_from_filter is null or accepted_at_utc >= accepted_from_filter)
+      and (accepted_to_filter is null or accepted_at_utc <= accepted_to_filter)
+      and (country_filter is null or country = country_filter)
+      and (typed_name_present_filter is null or typed_name_present = typed_name_present_filter)
+      and (consent_checkbox_filter is null or checkbox_value = consent_checkbox_filter)
+  )
+  select
+    count(*)::bigint as total_acceptances,
+    count(distinct user_id)::bigint as unique_creators,
+    coalesce(
+      (select agreement_version from filtered order by accepted_at_utc desc nulls last limit 1),
+      'creator-agreement-v1'
+    ) as latest_agreement_version,
+    count(*) filter (
+      where accepted_at_utc >= timezone('utc', now()) - interval '7 days'
+    )::bigint as acceptances_last_7_days
+  from filtered;
+$$;
+
+revoke execute on function public.taly_log_creator_agreement_acceptance()
+  from PUBLIC, anon, authenticated;
+revoke execute on function public.taly_creator_agreement_admin_summary(text, text, timestamptz, timestamptz, text, boolean, boolean)
+  from PUBLIC, anon, authenticated;
+grant execute on function public.taly_creator_agreement_admin_summary(text, text, timestamptz, timestamptz, text, boolean, boolean)
+  to service_role;
+
+create table if not exists public.creator_payout_audit_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.users(id) on delete cascade,
+  stripe_account_id text,
+  event_name text not null check (
+    event_name in (
+      'payout_setup_started',
+      'payout_onboarding_redirected',
+      'payout_onboarding_returned',
+      'payout_status_refreshed',
+      'payout_enabled'
+    )
+  ),
+  payout_status text not null check (
+    payout_status in (
+      'not_started',
+      'onboarding_started',
+      'onboarding_incomplete',
+      'pending_verification',
+      'enabled',
+      'restricted',
+      'rejected'
+    )
+  ),
+  metadata_json jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists creator_payout_audit_logs_user_id_idx
+  on public.creator_payout_audit_logs (user_id);
+
+create index if not exists creator_payout_audit_logs_stripe_account_id_idx
+  on public.creator_payout_audit_logs (stripe_account_id);
+
+create index if not exists creator_payout_audit_logs_created_at_idx
+  on public.creator_payout_audit_logs (created_at desc);
+
+alter table public.creator_payout_audit_logs enable row level security;
+
+drop policy if exists "creator_payout_audit_logs_no_client_access" on public.creator_payout_audit_logs;
+create policy "creator_payout_audit_logs_no_client_access"
+on public.creator_payout_audit_logs
+for all
+to authenticated, anon
+using (false)
+with check (false);
+
+create or replace function public.prevent_creator_payout_audit_log_mutation()
+returns trigger
+language plpgsql
+as $$
+begin
+  raise exception 'creator_payout_audit_logs is immutable';
+end;
+$$;
+
+drop trigger if exists creator_payout_audit_logs_no_update on public.creator_payout_audit_logs;
+create trigger creator_payout_audit_logs_no_update
+before update on public.creator_payout_audit_logs
+for each row
+execute function public.prevent_creator_payout_audit_log_mutation();
+
+drop trigger if exists creator_payout_audit_logs_no_delete on public.creator_payout_audit_logs;
+create trigger creator_payout_audit_logs_no_delete
+before delete on public.creator_payout_audit_logs
+for each row
+execute function public.prevent_creator_payout_audit_log_mutation();
+
+-- Keep fresh SQL Editor bootstraps aligned with Supabase lint 0005 cleanup.
+do $$
+declare
+  linter_index_name text;
+begin
+  foreach linter_index_name in array array[
+    'account_deletion_requests_user_id_idx',
+    'account_strikes_active_expires_idx',
+    'account_strikes_entry_id_idx',
+    'account_strikes_issued_by_idx',
+    'ad_campaign_audit_events_campaign_idx',
+    'ad_campaign_audit_events_type_idx',
+    'ad_campaign_audit_events_user_idx',
+    'ad_clicks_campaign_id_idx',
+    'ad_clicks_creative_id_idx',
+    'ad_clicks_user_id_idx',
+    'ad_creatives_campaign_id_idx',
+    'ad_disclosure_records_campaign_idx',
+    'ad_disclosure_records_user_id_idx',
+    'ad_impressions_campaign_id_idx',
+    'ad_impressions_creative_id_idx',
+    'ad_impressions_user_id_idx',
+    'admin_audit_log_created_idx',
+    'advertiser_terms_acceptances_campaign_idx',
+    'advertiser_terms_acceptances_email_idx',
+    'advertiser_terms_acceptances_user_idx',
+    'battle_comments_battle_id_idx',
+    'battle_comments_created_at_idx',
+    'battles_distribution_phase_idx',
+    'battles_winner_id_idx',
+    'blocks_blocked_id_idx',
+    'campaigns_paid_status_idx',
+    'campaigns_user_status_idx',
+    'comments_author_id_idx',
+    'comments_video_idx',
+    'competition_memberships_competition_idx',
+    'competition_memberships_user_idx',
+    'content_appeals_appellant_id_idx',
+    'creator_agreement_acceptances_country_idx',
+    'creator_agreement_acceptances_display_name_idx',
+    'creator_agreement_acceptances_email_idx',
+    'creator_agreement_acceptances_username_idx',
+    'creator_agreement_audit_events_acceptance_idx',
+    'creator_agreement_audit_events_user_id_idx',
+    'creator_earnings_ledger_creator_id_idx',
+    'creator_gifts_creator_id_idx',
+    'creator_gifts_entry_id_idx',
+    'creator_gifts_sender_id_idx',
+    'creator_payout_audit_logs_created_at_idx',
+    'creator_payout_audit_logs_stripe_account_id_idx',
+    'entries_removed_by_idx',
+    'entry_comments_user_id_idx',
+    'entry_reports_status_created_idx',
+    'entry_shares_user_id_idx',
+    'follows_following_id_idx',
+    'idx_entries_status',
+    'idx_notifications_user_id',
+    'idx_reports_status',
+    'idx_votes_competition_id',
+    'idx_votes_entry_id',
+    'ip_reports_reporter_id_idx',
+    'leaderboard_events_competition_id_idx',
+    'leaderboard_events_entry_id_idx',
+    'leaderboard_events_profile_id_idx',
+    'matchups_entry_a_id_idx',
+    'matchups_entry_b_id_idx',
+    'matchups_winner_entry_id_idx',
+    'notifications_entry_id_idx',
+    'payments_created_at_idx',
+    'payments_type_payment_intent_idx',
+    'payments_user_type_created_at_idx',
+    'payouts_status_idx',
+    'payouts_user_id_idx',
+    'reports_reporter_id_idx',
+    'subscriptions_user_id_idx',
+    'support_cases_status_updated_idx',
+    'terms_acceptances_context_idx',
+    'terms_acceptances_created_at_idx',
+    'terms_acceptances_email_idx',
+    'terms_acceptances_path_idx',
+    'terms_acceptances_privacy_version_idx',
+    'terms_acceptances_terms_version_idx',
+    'transactions_type_status_idx',
+    'transactions_user_id_idx',
+    'user_app_state_billing_stripe_customer_idx',
+    'user_battle_collections_battle_id_idx',
+    'user_consents_email_idx',
+    'user_consents_terms_version_idx',
+    'user_follows_handle_idx',
+    'users_device_fingerprint_idx',
+    'users_email_idx',
+    'users_username_idx',
+    'videos_creator_id_idx',
+    'votes_battle_id_idx',
+    'votes_battle_side_idx',
+    'votes_user_id_idx',
+    'votes_voter_id_idx'
+  ]
+  loop
+    execute format('drop index if exists public.%I', linter_index_name);
+  end loop;
+end;
+$$;
+
+commit;

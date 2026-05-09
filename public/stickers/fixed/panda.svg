@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Panda sticker">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".34"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#fff" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <circle cx="162" cy="142" r="58" fill="#1c1f26"/>
+    <circle cx="350" cy="142" r="58" fill="#1c1f26"/>
+    <circle cx="162" cy="142" r="35" fill="#d0a36f" opacity=".65"/>
+    <circle cx="350" cy="142" r="35" fill="#d0a36f" opacity=".65"/>
+    <path fill="#f8fafc" d="M92 259c0-102 73-172 164-172s164 70 164 172c0 101-73 168-164 168S92 360 92 259Z"/>
+    <path fill="#1c1f26" d="M122 234c18-62 72-91 120-70 3 45-34 91-83 97-20 2-32-7-37-27Zm268 0c-18-62-72-91-120-70-3 45 34 91 83 97 20 2 32-7 37-27Z"/>
+    <circle cx="184" cy="236" r="28" fill="#b6f1ef"/>
+    <circle cx="328" cy="236" r="28" fill="#b6f1ef"/>
+    <circle cx="192" cy="236" r="12" fill="#10131a"/>
+    <circle cx="320" cy="236" r="12" fill="#10131a"/>
+    <path fill="#20242d" d="M232 286c0-14 11-24 24-24s24 10 24 24c0 13-11 22-24 22s-24-9-24-22Z"/>
+    <path fill="none" stroke="#22262e" stroke-linecap="round" stroke-width="14" d="M211 326c18 31 72 31 90 0"/>
+    <path fill="#ff7b8a" d="M234 340c12 25 32 25 44 0-11 4-33 4-44 0Z"/>
+    <path fill="#fff" opacity=".8" d="M172 224c5-9 15-14 27-14"/>
+    <path fill="#fff" opacity=".8" d="M316 224c5-9 15-14 27-14"/>
+  </g>
+</svg>

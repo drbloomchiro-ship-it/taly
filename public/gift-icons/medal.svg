@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="medalGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1a8"/>
+      <stop offset="0.6" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <path d="M25 6h12l3 8-9 11h-12z" fill="#60a5fa"/>
+  <path d="M43 6h12l6 13-12 12-9-11z" fill="#3b82f6"/>
+  <circle cx="40" cy="50" r="18" fill="url(#medalGold)"/>
+  <polygon points="40,38 44,46 53,46 46,51 49,59 40,54 31,59 34,51 27,46 36,46" fill="#fef3c7"/>
+</svg>

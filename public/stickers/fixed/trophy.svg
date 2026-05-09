@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Trophy sticker">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".36"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ffd450" flood-opacity=".36"/>
+    </filter>
+    <linearGradient id="gold" x1="150" x2="350" y1="62" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4a4"/>
+      <stop offset=".35" stop-color="#f0b829"/>
+      <stop offset=".7" stop-color="#c37a0c"/>
+      <stop offset="1" stop-color="#fff0a0"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#shadow)">
+    <path fill="none" stroke="#d79414" stroke-width="28" d="M154 116H86c0 78 37 122 88 132m184-132h68c0 78-37 122-88 132"/>
+    <path fill="url(#gold)" d="M142 78h228v128c0 63-51 114-114 114S142 269 142 206V78Z"/>
+    <path fill="#b66b0a" d="M218 314h76l14 82H204l14-82Z"/>
+    <path fill="url(#gold)" d="M156 394h200c18 0 32 14 32 32v24H124v-24c0-18 14-32 32-32Z"/>
+    <path fill="#fff6b8" opacity=".45" d="M178 104h42v150c-28-16-42-46-42-82v-68Z"/>
+    <circle cx="256" cy="185" r="54" fill="none" stroke="#fff0a0" stroke-opacity=".5" stroke-width="12"/>
+  </g>
+</svg>

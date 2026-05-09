@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100">
+  <defs>
+    <linearGradient id="coinFace3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2bf"/>
+      <stop offset="0.6" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#c7781a"/>
+    </linearGradient>
+    <linearGradient id="coinSide3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2ba4f"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="40" cy="74" rx="26" ry="8" fill="#92400e" opacity="0.25"/>
+  <rect x="14" y="30" width="52" height="40" rx="12" fill="url(#coinSide3)"/>
+  <ellipse cx="40" cy="30" rx="26" ry="9" fill="url(#coinFace3)"/>
+
+  <ellipse cx="90" cy="76" rx="24" ry="7" fill="#92400e" opacity="0.25"/>
+  <rect x="66" y="38" width="48" height="36" rx="12" fill="url(#coinSide3)"/>
+  <ellipse cx="90" cy="38" rx="24" ry="8" fill="url(#coinFace3)"/>
+
+  <rect x="80" y="62" width="32" height="10" rx="5" fill="url(#coinSide3)"/>
+  <ellipse cx="96" cy="62" rx="16" ry="5" fill="url(#coinFace3)"/>
+</svg>

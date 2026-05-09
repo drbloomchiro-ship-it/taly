@@ -1,0 +1,25 @@
+.env
+.env.*
+.vercel/
+*.p8
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+node_modules/
+coverage/
+tmp/
+ios/
+api/auth/
+api/pixabay/
+api/stripe/
+api/studio/
+api/telemetry/
+api/video/
+api/webhooks/
+api/**/*.test.js
+oauth-test-artifacts/
+taly-launch-ready-kit/
+Taly logo_files/
+Taly icon_files/
+Simulator Screenshot*

@@ -1,0 +1,285 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "talyvote.com"
+        }
+      ],
+      "destination": "https://www.talyvote.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "/battles",
+      "permanent": false
+    },
+    {
+      "source": "/api/auth/callback/google",
+      "destination": "https://www.talyvote.com/auth/callback",
+      "permanent": false
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/economy/unlock",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/economy/match-queue",
+      "schedule": "15 3 * * *"
+    },
+    {
+      "path": "/api/monitoring/production-health",
+      "schedule": "30 3 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/economy/gift",
+      "destination": "/api/economy-router?action=gift"
+    },
+    {
+      "source": "/api/economy/vote",
+      "destination": "/api/economy-router?action=vote"
+    },
+    {
+      "source": "/api/economy/public-feed",
+      "destination": "/api/economy-router?action=public_feed"
+    },
+    {
+      "source": "/api/economy/public-profiles",
+      "destination": "/api/economy-router?action=public_profiles"
+    },
+    {
+      "source": "/api/economy/cash-out",
+      "destination": "/api/economy-router?action=cash_out"
+    },
+    {
+      "source": "/api/economy/growth-boot",
+      "destination": "/api/economy-router?action=growth_boot"
+    },
+    {
+      "source": "/api/economy/referral-activity",
+      "destination": "/api/economy-router?action=referral_activity"
+    },
+    {
+      "source": "/api/economy/unlock",
+      "destination": "/api/economy-router?action=unlock"
+    },
+    {
+      "source": "/api/economy/match-queue",
+      "destination": "/api/economy-router?action=auto_match_queued_battles"
+    },
+    {
+      "source": "/api/economy/match-queued-battle",
+      "destination": "/api/economy-router?action=match_queued_battle"
+    },
+    {
+      "source": "/api/economy/delete-queued-battle",
+      "destination": "/api/economy-router?action=delete_queued_battle"
+    },
+    {
+      "source": "/api/economy/end-battle",
+      "destination": "/api/economy-router?action=end_battle"
+    },
+    {
+      "source": "/api/legal/current",
+      "destination": "/api/legal-router?action=current"
+    },
+    {
+      "source": "/api/legal/accept",
+      "destination": "/api/legal-router?action=accept"
+    },
+    {
+      "source": "/api/legal/acceptances",
+      "destination": "/api/legal-router?action=acceptances"
+    },
+    {
+      "source": "/api/stripe/(.*)",
+      "destination": "/api/api-router?namespace=stripe&route=$1"
+    },
+    {
+      "source": "/api/dmca",
+      "destination": "/api/forms?form=dmca"
+    },
+    {
+      "source": "/api/dmca-counter",
+      "destination": "/api/forms?form=dmca-counter"
+    },
+    {
+      "source": "/api/privacy",
+      "destination": "/api/forms?form=privacy"
+    },
+    {
+      "source": "/api/support",
+      "destination": "/api/forms?form=support"
+    },
+    {
+      "source": "/api/accessibility",
+      "destination": "/api/forms?form=accessibility"
+    },
+    {
+      "source": "/api/safety",
+      "destination": "/api/forms?form=safety"
+    },
+    {
+      "source": "/api/contact",
+      "destination": "/api/forms?form=contact"
+    },
+    {
+      "source": "/api/bug-report",
+      "destination": "/api/bug-report"
+    },
+    {
+      "source": "/api/admin/bug-reports",
+      "destination": "/api/admin/bug-reports"
+    },
+    {
+      "source": "/api/auth/callback/apple",
+      "destination": "/api/auth-callback-apple"
+    },
+    {
+      "source": "/api/auth/(.*)",
+      "destination": "/api/auth/$1"
+    },
+    {
+      "source": "/api/pixabay/(.*)",
+      "destination": "/api/api-router?namespace=pixabay&route=$1"
+    },
+    {
+      "source": "/api/studio/(.*)",
+      "destination": "/api/api-router?namespace=studio&route=$1"
+    },
+    {
+      "source": "/api/telemetry/(.*)",
+      "destination": "/api/api-router?namespace=telemetry&route=$1"
+    },
+    {
+      "source": "/api/video/(.*)",
+      "destination": "/api/api-router?namespace=video&route=$1"
+    },
+    {
+      "source": "/api/webhooks/(.*)",
+      "destination": "/api/api-router?namespace=webhooks&route=$1"
+    },
+    {
+      "source": "/what-is-taly",
+      "destination": "/what-is-taly.html"
+    },
+    {
+      "source": "/taly-app",
+      "destination": "/taly-app.html"
+    },
+    {
+      "source": "/taly-video-app",
+      "destination": "/taly-video-app.html"
+    },
+    {
+      "source": "/taly-voting-app",
+      "destination": "/taly-voting-app.html"
+    },
+    {
+      "source": "/((?!api/|assets/|brand/|audio/|effects/|stickers/|text-templates/|profile-achievements/|coin-stacks/|gift-icons/|seo/|profile-avatars/|favicon\\.svg|favicon-16\\.png|favicon-32\\.png|apple-touch-icon\\.png|manifest\\.json|robots\\.txt|sitemap\\.xml|lite\\.html).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/taly-notification-sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-cache, no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/((?!api/|assets/|brand/|audio/|effects/|stickers/|text-templates/|profile-achievements/|coin-stacks/|gift-icons/|seo/|profile-avatars/|favicon\\.svg|favicon-16\\.png|favicon-32\\.png|apple-touch-icon\\.png|manifest\\.json|robots\\.txt|sitemap\\.xml|lite\\.html).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-cache, no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(brand|audio|effects|stickers|text-templates|profile-achievements|coin-stacks|gift-icons|seo|profile-avatars)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(self), usb=()"
+        }
+      ]
+    }
+  ]
+}

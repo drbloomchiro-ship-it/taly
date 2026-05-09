@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Locked In sticker">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".36"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#1fb7ff" flood-opacity=".32"/>
+    </filter>
+    <linearGradient id="blue" x1="132" x2="384" y1="78" y2="408" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4ecbff"/>
+      <stop offset=".48" stop-color="#1472d9"/>
+      <stop offset="1" stop-color="#082a83"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#shadow)">
+    <path fill="url(#blue)" d="M154 210c0-67 45-122 102-122s102 55 102 122v36h32v166H122V246h32v-36Zm62 36h80v-36c0-29-18-54-40-54s-40 25-40 54v36Z"/>
+    <path fill="#f7d449" d="M152 250h208c17 0 30 13 30 30v102c0 17-13 30-30 30H152c-17 0-30-13-30-30V280c0-17 13-30 30-30Z"/>
+    <path fill="#10131c" d="M257 296c20 0 36 16 36 36 0 13-7 24-18 30v28h-36v-28c-11-6-18-17-18-30 0-20 16-36 36-36Z"/>
+    <path fill="#fff" opacity=".34" d="M171 280h166c8 0 14 6 14 14v3H157v-3c0-8 6-14 14-14Z"/>
+  </g>
+  <text x="256" y="66" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="58" font-weight="900" text-anchor="middle">LOCKED</text>
+  <text x="256" y="470" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="58" font-weight="900" text-anchor="middle">IN</text>
+</svg>
