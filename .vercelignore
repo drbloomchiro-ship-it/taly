@@ -12,7 +12,6 @@ tmp/
 ios/
 api/auth/
 api/pixabay/
-api/stripe/
 api/studio/
 api/telemetry/
 api/video/
